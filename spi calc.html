@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPI Calculator Buddy</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100%;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin: 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .calculator-section {
+            padding: 40px;
+            text-align: center;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .calculator-box {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        .calculator-box h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 1.2em;
+            color: #34495e;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive;
+            box-sizing: border-box;
+            background: white;
+        }
+        
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 10px rgba(231, 76, 60, 0.3);
+        }
+        
+        .input-group select {
+            cursor: pointer;
+        }
+        
+        .input-group small {
+            display: block;
+            margin-top: 5px;
+            text-align: center;
+        }
+        
+        .calculate-btn {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.3em;
+            border-radius: 25px;
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(0,0,0,0.3);
+        }
+        
+        .results-section {
+            display: none;
+            padding: 40px;
+        }
+        
+        .student-reaction {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .student-desk {
+            position: relative;
+            display: inline-block;
+            background: #8B4513;
+            padding: 20px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .laptop-display {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-align: center;
+        }
+        
+        .spi-result {
+            font-size: 2em;
+            color: #f39c12;
+            font-weight: bold;
+        }
+        
+        .percentage-result {
+            font-size: 1.5em;
+            color: #e74c3c;
+            margin-top: 10px;
+        }
+        
+        .student-emoji {
+            font-size: 4em;
+            margin: 20px;
+            animation: reaction 1s ease-in-out;
+        }
+        
+        @keyframes reaction {
+            0% { transform: scale(0.5) rotate(-10deg); }
+            50% { transform: scale(1.2) rotate(5deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .thought-bubble {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            border: 3px solid #3498db;
+            margin: 20px auto;
+            max-width: 300px;
+            font-size: 1.2em;
+            color: #2c3e50;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .thought-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+            border-top-color: white;
+        }
+        
+        .interpretation-display {
+            background: #ecf0f1;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .current-grade {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            animation: highlight 2s infinite;
+        }
+        
+        @keyframes highlight {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .grade-excellent { background: #d4edda; color: #155724; }
+        .grade-good { background: #cce5ff; color: #004085; }
+        .grade-average { background: #fff3cd; color: #856404; }
+        .grade-below-average { background: #f8d7da; color: #721c24; }
+        .grade-poor { background: #e2e3e5; color: #383d41; }
+        
+        .motivational-section {
+            background: linear-gradient(45deg, #ff6b6b, #feca57);
+            margin: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .motivational-section h3 {
+            color: white;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .quote {
+            background: rgba(255,255,255,0.9);
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            font-size: 1.1em;
+            color: #2c3e50;
+            font-style: italic;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .reset-btn {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Comic Sans MS', cursive;
+            margin-top: 20px;
+        }
+        
+        .reset-btn:hover {
+            background: #7f8c8d;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+            }
+            
+            .calculator-section, .results-section {
+                padding: 20px;
+            }
+            
+            .student-emoji {
+                font-size: 3em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 SPI Calculator Buddy 🤖</h1>
+            <p>Your friendly neighborhood academic reality checker!</p>
+        </div>
+        
+        <div class="calculator-section" id="calculatorSection">
+            <div class="calculator-box">
+                <h2>📊 Enter Your SPI</h2>
+                <form id="spiForm">
+                    <div class="input-group">
+                        <label for="spiInput">Your SPI (0.0 - 10.0):</label>
+                        <input type="number" id="spiInput" min="0" max="10" step="0.01" placeholder="8.23" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="calculationMethod">📐 Calculation Method:</label>
+                        <select id="calculationMethod" onchange="toggleCustomMultiplier()">
+                            <option value="linear">Linear Scale (SPI × 10)</option>
+                            <option value="standard">Standard Formula ((SPI - 0.5) × 10)</option>
+                            <option value="custom">Custom Multiplier</option>
+                        </select>
+                    </div>
+                    
+                    <div class="input-group" id="customMultiplierGroup" style="display: none;">
+                        <label for="customMultiplier">🔢 Custom Multiplier:</label>
+                        <input type="number" id="customMultiplier" step="0.1" placeholder="10" value="10">
+                        <small style="color: #7f8c8d; font-size: 0.9em;">Percentage = SPI × Multiplier</small>
+                    </div>
+                    
+                    <button type="submit" class="calculate-btn">
+                        🔍 Calculate My Academic Fate!
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="results-section" id="resultsSection">
+            <div class="student-reaction">
+                <div class="student-desk">
+                    <div class="laptop-display">
+                        <div>SPI: <span class="spi-result" id="displaySPI">0.0</span></div>
+                        <div class="percentage-result" id="displayPercentage">0%</div>
+                    </div>
+                    <div class="student-emoji" id="studentEmoji">😐</div>
+                </div>
+                <div class="thought-bubble" id="thoughtBubble">
+                    Enter your SPI to see what I think!
+                </div>
+            </div>
+            
+            <div class="interpretation-display">
+                <div class="current-grade" id="currentGrade">
+                    Your grade interpretation will appear here
+                </div>
+            </div>
+            
+            <div class="motivational-section">
+                <h3>🌟 Consolation Quotes for Academic Survivors</h3>
+                <div class="quote" id="motivationalQuote">
+                    "The real percentage is the friends we made along the way." 👫
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <button class="reset-btn" onclick="resetCalculator()">
+                    🔄 Calculate Another SPI
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const spiForm = document.getElementById('spiForm');
+        const calculatorSection = document.getElementById('calculatorSection');
+        const resultsSection = document.getElementById('resultsSection');
+        
+        const interpretations = {
+            excellent: {
+                range: "9.0 – 10.0",
+                percentage: "85% – 100%",
+                text: "Certified Nerd. Enjoy the view from your moral high ground.",
+                emoji: "🤓",
+                thought: "I'm basically Einstein with better hair!",
+                class: "grade-excellent"
+            },
+            good: {
+                range: "8.0 – 8.9",
+                percentage: "75% – 85%",
+                text: "Nice. Not Sharma Ji's level, but your mom will still brag.",
+                emoji: "😊",
+                thought: "Guess I'm not a failure... just below average!",
+                class: "grade-good"
+            },
+            average: {
+                range: "7.0 – 7.9",
+                percentage: "65% – 75%",
+                text: "Mediocre Excellence™. You passed, you survived, that's enough.",
+                emoji: "😐",
+                thought: "Well, at least I'm consistently average!",
+                class: "grade-average"
+            },
+            belowAverage: {
+                range: "6.0 – 6.9",
+                percentage: "55% – 65%",
+                text: "Sleepy Genius or Chronic Procrastinator? Only you know.",
+                emoji: "😴",
+                thought: "I could've been great... if I tried!",
+                class: "grade-below-average"
+            },
+            poor: {
+                range: "5.0 – 5.9",
+                percentage: "45% – 55%",
+                text: "Technically a pass. Spiritually... try harder.",
+                emoji: "😅",
+                thought: "Hey, passing is passing, right? RIGHT?!",
+                class: "grade-below-average"
+            },
+            failing: {
+                range: "Below 5.0",
+                percentage: "< 45%",
+                text: "Legend. You didn't fail; the system did. 🙃",
+                emoji: "😱",
+                thought: "I'm not failing, I'm just... creatively succeeding!",
+                class: "grade-poor"
+            }
+        };
+        
+        const motivationalQuotes = [
+            "Don't worry, Einstein failed once too. Probably. 🧠",
+            "At least you have a personality, right? 😊",
+            "If grades were vibes, you'd be a solid A+. ✨",
+            "The real percentage is the friends we made along the way. 👫",
+            "Your GPA doesn't define you... but it does judge you. 👀",
+            "Remember: C's get degrees! 🎓",
+            "You're not behind, you're just taking the scenic route! 🛤️"
+        ];
+        
+        function getInterpretation(spi) {
+            if (spi >= 9.0) return interpretations.excellent;
+            if (spi >= 8.0) return interpretations.good;
+            if (spi >= 7.0) return interpretations.average;
+            if (spi >= 6.0) return interpretations.belowAverage;
+            if (spi >= 5.0) return interpretations.poor;
+            return interpretations.failing;
+        }
+        
+        function calculatePercentage(spi, method = 'linear', customMultiplier = 10) {
+            let percentage;
+            
+            switch(method) {
+                case 'linear':
+                    percentage = spi * 10;
+                    break;
+                case 'standard':
+                    // Standard formula: (SPI - 0.5) × 10
+                    percentage = (spi - 0.5) * 10;
+                    break;
+                case 'custom':
+                    percentage = spi * customMultiplier;
+                    break;
+                default:
+                    percentage = spi * 10;
+            }
+            
+            // Ensure percentage is within reasonable bounds
+            return Math.max(0, Math.min(100, Math.round(percentage * 10) / 10));
+        }
+        
+        function toggleCustomMultiplier() {
+            const method = document.getElementById('calculationMethod').value;
+            const customGroup = document.getElementById('customMultiplierGroup');
+            
+            if (method === 'custom') {
+                customGroup.style.display = 'block';
+            } else {
+                customGroup.style.display = 'none';
+            }
+        }
+        
+        spiForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const spiValue = parseFloat(document.getElementById('spiInput').value);
+            const method = document.getElementById('calculationMethod').value;
+            const customMultiplier = parseFloat(document.getElementById('customMultiplier').value) || 10;
+            
+            if (isNaN(spiValue) || spiValue < 0 || spiValue > 10) {
+                // Create inline error message instead of alert
+                showError('Please enter a valid SPI between 0.0 and 10.0');
+                return;
+            }
+            
+            const interpretation = getInterpretation(spiValue);
+            const percentage = calculatePercentage(spiValue, method, customMultiplier);
+            
+            // Update display elements
+            document.getElementById('displaySPI').textContent = spiValue.toFixed(2);
+            document.getElementById('displayPercentage').textContent = percentage + '%';
+            document.getElementById('studentEmoji').textContent = interpretation.emoji;
+            document.getElementById('thoughtBubble').textContent = interpretation.thought;
+            
+            const currentGradeElement = document.getElementById('currentGrade');
+            currentGradeElement.textContent = `${interpretation.range} (${interpretation.percentage}): ${interpretation.text}`;
+            currentGradeElement.className = `current-grade ${interpretation.class}`;
+            
+            // Random motivational quote
+            const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            document.getElementById('motivationalQuote').textContent = randomQuote;
+            
+            // Show results and hide calculator
+            calculatorSection.style.display = 'none';
+            resultsSection.style.display = 'block';
+            
+            // Scroll to results
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        });
+        
+        function showError(message) {
+            // Remove existing error if any
+            const existingError = document.querySelector('.error-message');
+            if (existingError) {
+                existingError.remove();
+            }
+            
+            // Create error message
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'error-message';
+            errorDiv.style.cssText = `
+                background: #f8d7da;
+                color: #721c24;
+                padding: 10px;
+                border-radius: 10px;
+                margin: 10px 0;
+                text-align: center;
+                font-weight: bold;
+                animation: shake 0.5s ease-in-out;
+            `;
+            errorDiv.textContent = message;
+            
+            // Add shake animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-5px); }
+                    75% { transform: translateX(5px); }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Insert error message
+            const form = document.getElementById('spiForm');
+            form.appendChild(errorDiv);
+            
+            // Remove error after 3 seconds
+            setTimeout(() => {
+                if (errorDiv.parentNode) {
+                    errorDiv.remove();
+                }
+            }, 3000);
+        }
+        
+        function resetCalculator() {
+            calculatorSection.style.display = 'block';
+            resultsSection.style.display = 'none';
+            document.getElementById('spiInput').value = '';
+            document.getElementById('calculationMethod').value = 'linear';
+            document.getElementById('customMultiplier').value = '10';
+            toggleCustomMultiplier();
+            document.getElementById('spiInput').focus();
+            calculatorSection.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98f1658333712967',t:'MTc2MDU1MzExOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
