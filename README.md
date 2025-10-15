@@ -25,9 +25,6 @@ Anyone who thinks SPI is a cryptocurrency
 🛠️ How to Use
 Clone it, run it, feed it your SPI. Cry optional.
 
-git clone https://github.com/dhruvmkolhe/spi-to-percentage
-cd spi-to-percentage
-
 
 ⚠️ Disclaimer
 This tool uses a generic SPI-to-percentage formula. Your university may have its own mysterious ways of converting grades. We are not responsible for any identity crises caused by the results.
